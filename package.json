@@ -1,0 +1,25 @@
+{
+  "name": "netcheck",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "XDG_CONFIG_HOME=/tmp/wrangler-cfg WRANGLER_HIDE_BANNER=true bunx wrangler dev",
+    "typecheck": "bunx tsc --noEmit",
+    "lint": "bunx biome check src test",
+    "test": "bunx vitest run",
+    "cf:types": "XDG_CONFIG_HOME=/tmp/wrangler-cfg WRANGLER_HIDE_BANNER=true bunx wrangler types --include-runtime=false",
+    "deploy:dry": "XDG_CONFIG_HOME=/tmp/wrangler-cfg WRANGLER_HIDE_BANNER=true bunx wrangler deploy --dry-run"
+  },
+  "dependencies": {
+    "hono": "^4.12.22",
+    "zod": "^4.5.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.0",
+    "@cloudflare/workers-types": "^5.20261227.1",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7",
+    "wrangler": "^4.177.0"
+  }
+}
