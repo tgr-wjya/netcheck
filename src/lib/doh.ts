@@ -72,7 +72,7 @@ export async function queryDoh(
       name: a.name.replace(/\.$/, ""),
       type: a.type,
       ttl: a.TTL,
-      data: a.data.replace(/^"|"$/g, "").replace(/"\s+"/g, ""),
+      data: type === "TXT" ? a.data.replace(/^"|"$/g, "").replace(/"\s+"/g, "") : a.data,
     })),
   };
 }
