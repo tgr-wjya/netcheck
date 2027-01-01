@@ -1,9 +1,13 @@
+import { captureException } from "@sentry/cloudflare";
 import { Hono } from "hono";
 import { inspectDomain } from "./lib/checker";
 import { normalizeDomain } from "./lib/domain";
 import { renderPage, type VisitorConnection } from "./ui";
 
-export type AppEnv = Env;
+export type AppEnv = Env & {
+  SENTRY_DSN?: string;
+  SENTRY_ENVIRONMENT?: string;
+};
 
 function readVisitorConnection(req: Request): VisitorConnection {
   const cf = (req as Request & { cf?: Record<string, unknown> }).cf;
@@ -123,6 +127,7 @@ export function createApp(fetchFn: typeof fetch = fetch) {
   app.all("*", (c) => c.text("Not found", 404));
 
   app.onError((err, c) => {
+    captureException(err);
     console.error(
       JSON.stringify({
         message: "unhandled netcheck error",

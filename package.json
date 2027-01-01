@@ -12,6 +12,7 @@
     "deploy:dry": "XDG_CONFIG_HOME=/tmp/wrangler-cfg WRANGLER_HIDE_BANNER=true bunx wrangler deploy --dry-run"
   },
   "dependencies": {
+    "@sentry/cloudflare": "^11.30.0",
     "hono": "^4.12.22",
     "zod": "^4.5.0"
   },
